@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+/* =============================================
+   DATA EDITORIAL — DESIGN SYSTEM TOKENS
+   Inspired by: Nexus Dashboard Redesign (Stitch)
+   Philosophy: "The Polished Narrative"
+   ============================================= */
+@theme {
+  /* -- Primary: Deep Purple -- */
+  --color-primary:                    #4648d4;
+  --color-primary-container:          #6063ee;
+  --color-primary-fixed:              #e1e0ff;
+  --color-primary-fixed-dim:          #c0c1ff;
+  --color-on-primary:                 #ffffff;
+  --color-on-primary-container:       #fffbff;
+  --color-on-primary-fixed:           #07006c;
+  --color-on-primary-fixed-variant:   #2f2ebe;
+  --color-inverse-primary:            #c0c1ff;
+
+  /* -- Secondary: Vibrant Teal -- */
+  --color-secondary:                  #006b5f;
+  --color-secondary-container:        #6df5e1;
+  --color-secondary-fixed:            #71f8e4;
+  --color-secondary-fixed-dim:        #4fdbc8;
+  --color-on-secondary:               #ffffff;
+  --color-on-secondary-container:     #006f64;
+  --color-on-secondary-fixed:         #00201c;
+  --color-on-secondary-fixed-variant: #005048;
+
+  /* -- Tertiary: Royal Accent Purple -- */
+  --color-tertiary:                   #712ae2;
+  --color-tertiary-container:         #8a4cfc;
+  --color-tertiary-fixed:             #eaddff;
+  --color-tertiary-fixed-dim:         #d2bbff;
+  --color-on-tertiary:                #ffffff;
+  --color-on-tertiary-container:      #fffbff;
+  --color-on-tertiary-fixed:          #25005a;
+  --color-on-tertiary-fixed-variant:  #5a00c6;
+
+  /* -- Surfaces (Tonal Layering) -- */
+  --color-surface:                    #f8f9ff;
+  --color-surface-bright:             #f8f9ff;
+  --color-surface-dim:                #ccdbf3;
+  --color-surface-tint:               #494bd6;
+  --color-surface-variant:            #d5e3fc;
+  --color-surface-container-lowest:   #ffffff;
+  --color-surface-container-low:      #eff4ff;
+  --color-surface-container:          #e6eeff;
+  --color-surface-container-high:     #dce9ff;
+  --color-surface-container-highest:  #d5e3fc;
+  --color-inverse-surface:            #233144;
+  --color-inverse-on-surface:         #eaf1ff;
+
+  /* -- Foreground -- */
+  --color-background:                 #f8f9ff;
+  --color-on-background:              #0d1c2e;
+  --color-on-surface:                 #0d1c2e;
+  --color-on-surface-variant:         #464554;
+
+  /* -- Borders -- */
+  --color-outline:                    #767586;
+  --color-outline-variant:            #c7c4d7;
+
+  /* -- Error -- */
+  --color-error:                      #ba1a1a;
+  --color-error-container:            #ffdad6;
+  --color-on-error:                   #ffffff;
+  --color-on-error-container:         #93000a;
+
+  /* -- Typography -- */
+  --font-headline: 'Manrope', sans-serif;
+  --font-body:     'Inter', sans-serif;
+  --font-label:    'Inter', sans-serif;
+}
+
+/* =============================================
+   BASE
+   ============================================= */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-surface);
+    line-height: 1.6;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-outline-variant);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-outline); }
+}
+
+/* =============================================
+   DARK MODE — Tonal dark palette
+   Activated by: <html class="dark">
+   ============================================= */
+.dark {
+  --color-primary:                    #c0c1ff;
+  --color-primary-container:          #2d2fbc;
+  --color-primary-fixed:              #2d2fbc;
+  --color-primary-fixed-dim:          #8587f3;
+  --color-on-primary:                 #0c0f9f;
+  --color-on-primary-container:       #e1e0ff;
+  --color-on-primary-fixed:           #e1e0ff;
+  --color-on-primary-fixed-variant:   #c0c1ff;
+  --color-inverse-primary:            #4648d4;
+
+  --color-secondary:                  #4fdbc8;
+  --color-secondary-container:        #004d44;
+  --color-secondary-fixed:            #71f8e4;
+  --color-secondary-fixed-dim:        #4fdbc8;
+  --color-on-secondary:               #00201c;
+  --color-on-secondary-container:     #6df5e1;
+  --color-on-secondary-fixed:         #00201c;
+  --color-on-secondary-fixed-variant: #006b5f;
+
+  --color-tertiary:                   #d2bbff;
+  --color-tertiary-container:         #5800a8;
+  --color-tertiary-fixed:             #eaddff;
+  --color-tertiary-fixed-dim:         #d2bbff;
+  --color-on-tertiary:                #3d007c;
+  --color-on-tertiary-container:      #eaddff;
+  --color-on-tertiary-fixed:          #25005a;
+  --color-on-tertiary-fixed-variant:  #9d53ff;
+
+  /* Surfaces — dark tonal stack */
+  --color-surface:                    #111827;
+  --color-surface-bright:             #1e293b;
+  --color-surface-dim:                #0d1117;
+  --color-surface-tint:               #c0c1ff;
+  --color-surface-variant:            #1e293b;
+  --color-surface-container-lowest:   #161c2d;
+  --color-surface-container-low:      #1e293b;
+  --color-surface-container:          #243047;
+  --color-surface-container-high:     #2d3a54;
+  --color-surface-container-highest:  #364461;
+  --color-inverse-surface:            #e6eeff;
+  --color-inverse-on-surface:         #233144;
+
+  --color-background:                 #0d1117;
+  --color-on-background:              #ffffff;
+  --color-on-surface:                 #ffffff;
+  --color-on-surface-variant:         #cbd5e1;
+
+  --color-outline:                    #5a6680;
+  --color-outline-variant:            #2a3550;
+
+  --color-error:                      #ffb4ab;
+  --color-error-container:            #7c1a1a;
+  --color-on-error:                   #690005;
+  --color-on-error-container:         #ffdad6;
+}
+
+/* =============================================
+   EDITORIAL UTILITIES
+   ============================================= */
+@layer utilities {
+
+  /* Glassmorphism — for sticky headers & popovers */
+  .glass {
+    background-color: color-mix(in srgb, var(--color-surface-container-lowest) 80%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Ambient shadow — no pure-black shadows */
+  .shadow-ambient {
+    box-shadow: 0 20px 40px color-mix(in srgb, var(--color-on-surface) 5%, transparent);
+  }
+  .shadow-ambient-sm {
+    box-shadow: 0 4px 24px color-mix(in srgb, var(--color-primary) 8%, transparent);
+  }
+
+  /* Ghost border fallback */
+  .border-ghost {
+    border: 1px solid color-mix(in srgb, var(--color-outline-variant) 15%, transparent);
+  }
+
+  /* Primary gradient CTA */
+  .btn-primary-gradient {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-container));
+    color: var(--color-on-primary);
+    transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary-gradient:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px color-mix(in srgb, var(--color-primary) 30%, transparent);
+  }
+  .btn-primary-gradient:active { transform: scale(0.97); }
+
+  /* Tonal card */
+  .card-editorial {
+    background-color: var(--color-surface-container-lowest);
+    border-radius: 1rem;
+    padding: 1.5rem;
+    box-shadow: 0 2px 16px color-mix(in srgb, var(--color-on-surface) 4%, transparent);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .card-editorial:hover {
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--color-primary) 10%, transparent);
+    transform: translateY(-2px) scale(1.005);
+  }
+
+  /* Status badges */
+  .badge-paid {
+    background-color: color-mix(in srgb, var(--color-secondary-fixed) 95%, transparent);
+    color: var(--color-on-secondary-fixed);
+    font-weight: 800;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--color-secondary-fixed) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-secondary-fixed) 20%, transparent);
+  }
+  .badge-unpaid {
+    background-color: color-mix(in srgb, #f59e0b 20%, transparent);
+    color: #d97706;
+    font-weight: 800;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, #f59e0b 30%, transparent);
+  }
+  .dark .badge-unpaid {
+    background-color: color-mix(in srgb, #f59e0b 15%, transparent);
+    color: #fbbf24;
+    border-color: color-mix(in srgb, #fbbf24 30%, transparent);
+  }
+  .badge-occupied {
+    background-color: color-mix(in srgb, #6366f1 20%, transparent);
+    color: #4f46e5;
+    font-weight: 800;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px color-mix(in srgb, #6366f1 15%, transparent);
+    border: 1px solid color-mix(in srgb, #6366f1 30%, transparent);
+  }
+  .dark .badge-occupied {
+    background-color: color-mix(in srgb, #818cf8 15%, transparent);
+    color: #c7d2fe;
+    border-color: color-mix(in srgb, #818cf8 30%, transparent);
+  }
+  .badge-available {
+    background-color: color-mix(in srgb, #10b981 15%, transparent);
+    color: #059669;
+    font-weight: 800;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    box-shadow: 0 4px 12px color-mix(in srgb, #10b981 15%, transparent);
+    border: 1px solid color-mix(in srgb, #10b981 30%, transparent);
+  }
+  .dark .badge-available {
+    background-color: color-mix(in srgb, #10b981 15%, transparent);
+    color: #6ee7b7;
+    border-color: color-mix(in srgb, #10b981 30%, transparent);
+  }
+  .badge-inactive {
+    background-color: var(--color-surface-container-high);
+    color: var(--color-on-surface-variant);
+    font-weight: 800;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border-radius: 9999px;
+    opacity: 0.7;
+    border: 1px solid var(--color-outline-variant);
+  }
+
+  /* Input field */
+  .input-editorial {
+    background-color: var(--color-surface-container-low);
+    border: 1px solid var(--color-outline-variant);
+    border-radius: 0.625rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    padding-left: 1.125rem;
+    padding-right: 1.125rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.875rem;
+    color: var(--color-on-surface);
+    outline: none;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+  }
+  .input-editorial::placeholder { color: var(--color-on-surface-variant); opacity: 0.6; }
+  .input-editorial:focus {
+    background-color: var(--color-surface-container-lowest);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 40%, transparent);
+  }
+
+  /* Micro-animation: fade-up */
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.4s ease both; }
+
+  @keyframes spin-slow {
+    to { transform: rotate(360deg); }
+  }
+  .animate-spin-slow { animation: spin-slow 2s linear infinite; }
+}
+
+/* =============================================
+   PRINT STYLES - Invoice
+   ============================================= */
+@media print {
+  body * { visibility: hidden; }
+
+  #invoice-print-area,
+  #invoice-print-area * { visibility: visible; }
+
+  #invoice-print-area {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: none;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  @page {
+    size: A5 portrait;
+    margin: 0;
+  }
+}
